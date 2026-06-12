@@ -12,7 +12,7 @@ logger = logging.getLogger("LogicEngine")
 
 class LogicEngine:
     """
-    Phase 1: Deterministic Control Layer / Rule-Based Guardrails.
+    Deterministic Control Layer / Rule-Based Guardrails.
     
     This class acts as a 'white-box' interpreter ensuring zero hallucination risk
     before passing complex queries to a probabilistic Large Language Model (LLM).
@@ -22,11 +22,10 @@ class LogicEngine:
         # The Knowledge Base utilizes Hash Maps for O(1) lookup complexity,
         # completely avoiding the anti-pattern O(n) if-elif ladder.
         self.knowledge_base: Dict[str, str] = {
-            'hello': 'Hi there! Welcome to the DecodeLabs Logic Engine.',
+            'hello': 'Hi there! Welcome to the Logic Engine.',
             'hi': 'Hello! How can I assist you with your AI training today?',
-            'who are you': 'I am the Phase 1 Rule-Based AI Chatbot, built as your foundational Logic Skeleton.',
+            'who are you': 'I am a Rule-Based AI Chatbot, built as a foundational Logic Skeleton.',
             'what is ai': 'Artificial Intelligence is the simulation of human intelligence by machines.',
-            'what is decodelabs': 'DecodeLabs is an industrial training platform for future AI engineers.',
             'help': 'I am a deterministic guardrail. Try saying "hello", "what is ai", or "who are you".'
         }
         
@@ -35,7 +34,7 @@ class LogicEngine:
 
     def sanitize_input(self, raw_input: str) -> str:
         """
-        IPO Phase 1: Input & Sanitization
+        IPO: Input & Sanitization
         Normalizes the raw string to handle case variance and trailing whitespace.
         """
         return raw_input.lower().strip()
@@ -53,7 +52,7 @@ class LogicEngine:
 
     def match_intent(self, clean_input: str) -> Optional[str]:
         """
-        IPO Phase 2: Process (The Logic Skeleton)
+        IPO: Process (The Logic Skeleton)
         Atomic operation: Instant lookup via O(1) Dictionary mapping.
         """
         return self.knowledge_base.get(clean_input)
@@ -91,7 +90,6 @@ class LogicEngine:
         """
         print("=" * 65)
         print("      THE LOGIC ENGINE: Deterministic AI Guardrails")
-        print("                DecodeLabs | Phase 1 Foundation")
         print("=" * 65)
         print("System online. Enter 'exit' to terminate the process.\n")
 
